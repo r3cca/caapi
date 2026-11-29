@@ -187,10 +187,12 @@ function mount(focus) {
     card.style.left = node.x + 'px';
     card.style.top = node.y + 'px';
     card.dataset.nodeId = node.id;
-    if (node.art) {
+    if (node.art || window.CaapiIllustration) {
       const img = document.createElement('img');
       img.alt = '';
-      img.src = 'assets/mapa/' + node.art + '.webp';
+      img.src = node.art ? 'assets/mapa/' + node.art + '.webp' : window.CaapiIllustration(node.id);
+      img.style.cssText='width:100%;height:88px;object-fit:cover;display:block';
+      img.title='Ilustração editorial, não registro documental';
       card.append(img);
     }
     if(node.kind==='person'&&!node.art){const badge=element('span',node.initials||node.title.split(' ').map(s=>s[0]).slice(0,2).join(''));badge.className='person-initials';badge.setAttribute('aria-hidden','true');card.append(badge);}
@@ -202,7 +204,7 @@ function mount(focus) {
     const record = window.CaapiRecords.find(r => r.id === node.group || r.related === node.id);
     caption.append(heading);
     if (record) caption.append(element('span',record.place));
-    caption.append(element('small',node.date+' / '+(node.main?'Conferência':'Tema')));
+    caption.append(element('small',node.date+' / '+node.kind));
     if (!node.main) caption.append(element('p',node.summary));
     const evidence = element('button', 'Ver fontes e dados');
     evidence.className = 'source';
