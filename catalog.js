@@ -3,7 +3,7 @@
   const nodes = records.flatMap(r => [
     {id:r.id,title:r.title,summary:r.summary,kind:r.editorial?'Tema':r.theme==='Conferências'||['yubaka','geracoes','nomes'].includes(r.id)?'Conferência':'Marco histórico',topic:r.editorial?'saberes':'cartas'},
     {id:r.related,title:r.subject,summary:r.detail,kind:'Tema',topic:'saberes'}
-  ].map(n => ({...n,date:String(r.year),note:r.note,sources:[r.id],mapHref:'mapa.html#'+n.id})));
+  ].map(n => ({...n,date:String(r.year),note:n.id===r.id?r.note:'',sources:[r.id],mapHref:'mapa.html#'+n.id})));
   const mapEdges = records.map(r=>[r.id,r.related,'Conexão temática']);
   for(let i=1;i<records.length;i++) mapEdges.push([records[i-1].id,records[i].id,'Sequência do percurso']);
   const normalize = s=>s.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
