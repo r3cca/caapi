@@ -1,37 +1,54 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CAAPI · Histórias da ayahuasca</title>
-<link rel="stylesheet" href="caapi.css"><script type="module" src="caapi.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100c09">
+<meta name="description" content="CAAPI — histórias da ayahuasca a partir de documentos de autoria indígena.">
+<title>CAAPI — Explore as conexões da história</title>
+<link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css">
+<script src="timeline-data.js" defer></script><script src="thread-model.js" defer></script><script src="catalog.js" defer></script><script src="future-data.js" defer></script>
+<script src="app.js" defer></script><script type="module" src="home.js"></script>
+<link rel="stylesheet" href="header.css">
 </head>
-<body>
-<header><strong>CAAPI</strong><span>Histórias da ayahuasca</span></header>
-<main>
-<h1>As cartas das conferências indígenas</h1>
-<p class="intro">Três encontros no Acre, contados a partir das cartas de seus participantes.</p>
-<section id="viewport" aria-label="Mapa das conferências">
-<div id="world">
-<svg viewBox="0 0 900 280" width="900" height="280" aria-hidden="true"><path d="M0 130 C160 130 190 70 360 70 S600 165 720 165 S850 130 900 130"/></svg>
-<article class="node" id="yubaka" style="--x:0;--y:130">
-<small>2017 · Terra Indígena Puyanawa</small>
-<h2>Yubaká Hayrá</h2>
-<p>Na primeira conferência, representantes de povos do Vale do Juruá propuseram levar o debate de volta às aldeias. Cada povo discutiria como transmitir seus conhecimentos e o que desejava compartilhar com outras pessoas.</p>
-<a href="https://portal.ifac.edu.br/images/conteudo/documentos/Carta_De_Recomendacao_Interna_I_Conferencia_Da_Ayahuasca.pdf">Ler a carta da 1ª conferência (PDF)</a>
-</article>
-<article class="node" id="geracoes" style="--x:360;--y:70">
-<small>2018 · Terra Indígena Puyanawa</small>
-<h2>Quem ensina as próximas gerações?</h2>
-<p>Representantes do Juruá, Envira e Tarauacá destacaram o lugar dos mais velhos no ensino das medicinas tradicionais. Também defenderam as línguas maternas e o intercâmbio entre comunidades.</p>
-<a href="https://portal.ifac.edu.br/images/conteudo/documentos/Carta-2a-Conferencia-Indigena-da-Ayahuasca.pdf">Ler a carta da 2ª conferência (PDF)</a>
-</article>
-<article class="node" id="nomes" style="--x:720;--y:165">
-<small>2022 · Marechal Thaumaturgo</small>
-<h2>Os nomes de cada povo</h2>
-<p>Na quarta conferência, os participantes explicaram a escolha de “ayahuasca” como termo comum para o encontro. A carta registra nomes como Uni, Kamarãpi e Caapi e reafirma o lugar de cada língua.</p>
-<a href="https://www.buukennedy.com.br/wp-content/uploads/2022/12/Carta-da-IV-Conferencia-Indigena-da-Ayahuasca-1.pdf">Ler a carta da 4ª conferência (PDF)</a>
-</article>
-</div></section>
-<nav aria-label="Escolher encontro"><a href="#yubaka">2017</a><a href="#geracoes">2018</a><a href="#nomes">2022</a></nav>
+<body class="home">
+<a class="skip" href="#mapa">Pular para o mapa interativo</a>
+<header class="site-header">
+  <a class="site-brand" href="index.html" aria-label="CAAPI, página inicial">&lt;CAAPI/&gt;</a>
+  <nav class="site-nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="mapa.html">Mapa</a><a href="historia.html">Linha do tempo</a><a href="explorar.html">Acervo</a><a href="futuro.html">Documentos</a></nav>
+  <span class="site-edition">AMAZÔNIA · MEMÓRIA VIVA</span>
+</header>
+<main id="inicio">
+<section class="home-intro wrap" aria-labelledby="home-title">
+<div><p class="eyebrow"><span class="dot"></span> MEMÓRIA VIVA · AMAZÔNIA</p><h1 id="home-title">Histórias da<br class="desktop-break"> <em>ayahuasca.</em></h1></div>
+<div class="home-intro-copy"><p>O que os povos reunidos no Acre decidiram contar sobre suas medicinas? Siga o fio entre as conferências e leia as cartas de quem participou.</p><a href="#mapa" class="home-text-link">Escolha por onde começar <span aria-hidden="true">↓</span></a></div>
+</section>
+<section class="home-map wrap" id="mapa" aria-labelledby="map-title">
+  <div class="map-top"><div><p class="eyebrow"><span class="dot"></span> EXPLORE O ACERVO VIVO</p><h2 id="map-title">Uma história. Muitas conexões.</h2></div><a class="button map-open" id="map-open-top" href="mapa.html#yubaka">Abrir mapa completo <span aria-hidden="true">↗</span></a></div>
+  <div class="map-shell">
+    <div class="map-embed-top"><span><span class="live-dot"></span> CONSTELAÇÕES / <span id="map-group-label">2017</span></span><a class="home-text-link" href="#paths-title">Pular mapa ↓</a></div>
+    <iframe id="home-map-frame" class="home-map-frame" src="mapa.html?embed=1#yubaka" title="Mapa interativo do CAAPI — constelações históricas" loading="eager"></iframe>
+    <div class="map-embed-note"><span>Selecione um registro, siga o fio ou explore suas conexões. Linhas indicam relações editoriais, não causalidade.</span><a href="mapa.html#yubaka" id="map-open-fallback" class="home-text-link">Abrir em tela inteira ↗</a></div>
+    <div class="map-bottom"><div class="home-counts" aria-label="Conteúdo disponível"><span><strong id="count-records">6</strong> registros</span><span><strong id="count-people">3</strong> cartas</span><span><strong id="count-groups">3</strong> núcleos</span></div><a href="futuro.html" id="map-action-link" class="home-text-link">Documentos ↗</a><a href="mapa.html#nomes" class="home-text-link">Explorar os nomes <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <p class="home-sr" id="home-map-status" role="status" aria-live="polite"></p>
+</section>
+<section class="home-pathways wrap" aria-labelledby="paths-title"><div class="home-section-heading"><div><p class="eyebrow">PERCURSOS GUIADOS</p><h2 id="paths-title">Por onde você quer ir?</h2></div><p>Siga uma pergunta para conectar o passado às transformações do presente.</p></div>
+<div class="path-grid"><a class="path-card" href="mapa.html?marco=yubaka"><span class="path-index">01 / 2017</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>Yubaká Hayrá</h3><p>Por que a primeira conferência levou a discussão de volta às comunidades?</p><span class="path-action">Seguir o fio ↗</span></a>
+<a class="path-card" href="mapa.html?marco=geracoes"><span class="path-index">02 / 2018</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>Aprender com os mais velhos</h3><p>Que lugar têm os mais velhos na transmissão dos saberes?</p><span class="path-action">Seguir o fio ↗</span></a>
+<a class="path-card" href="mapa.html?marco=nomes"><span class="path-index">03 / 2022</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>Os nomes de cada povo</h3><p>Por que os participantes usam diferentes palavras para a bebida?</p><span class="path-action">Seguir o fio ↗</span></a>
+</div><div class="home-alternate"><a href="historia.html" class="home-text-link">Prefere uma leitura cronológica? Explore o fio da história ↗</a><a href="explorar.html" class="home-text-link">Buscar no acervo ↗</a></div></section>
+<section class="journey wrap home-legacy" id="journey" aria-labelledby="journey-title"><details id="legacy-journey"><summary><span><small>PERCURSO GUIADO · LEITURA</small><strong>Cartas das conferências indígenas.</strong></span><span class="legacy-expand" aria-hidden="true">+</span></summary><div class="legacy-content">
+<div class="section-head"><div><p class="eyebrow">PERCURSO / CONFERÊNCIAS</p><h2 id="journey-title">Cartas das conferências indígenas.</h2></div><p>Leia os três encontros em sequência e consulte os documentos originais.</p></div>
+<div class="journey-grid">
+<aside class="rail"><div class="rail-top"><span>SEU PERCURSO</span><span id="progress-label">01 / 03</span></div><div class="track"><div id="progress-bar"></div></div>
+<nav id="steps" aria-label="Capítulos do percurso"></nav></aside>
+<article class="chapter" id="chapter" aria-labelledby="chapter-title">
+<div id="chapter-content"></div>
+<div class="chapter-controls"><button id="prev" type="button">← Anterior</button><button id="next" class="button" type="button">Próximo capítulo →</button></div>
+</article></div>
+<noscript><p>Ative JavaScript para navegar no percurso. Consulte as fontes abaixo para acessar os dados.</p></noscript></div></details>
+</section>
+<section class="future wrap" id="future"><div><p class="eyebrow">DOCUMENTOS</p><h2>Cartas das conferências.</h2><a class="button home-future-cta" href="futuro.html">Consultar documentos ↗</a></div><div class="action-list"><a href="explorar.html#yubaka"><span><small>2017 / CONFERÊNCIA</small><strong>Yubaká Hayrá</strong></span><b aria-hidden="true">↗</b></a><a href="explorar.html#geracoes"><span><small>2018 / CONFERÊNCIA</small><strong>Aprender com os mais velhos</strong></span><b aria-hidden="true">↗</b></a><a href="explorar.html#nomes"><span><small>2022 / CONFERÊNCIA</small><strong>Os nomes de cada povo</strong></span><b aria-hidden="true">↗</b></a></div></section><section class="sources wrap home-sources" id="sources"><p class="eyebrow">FONTES</p><h2>Quem conta essa história?</h2><p>Os resumos partem de três cartas coletivas. Cada registro identifica o encontro e dá acesso ao documento para leitura integral.</p><a class="home-text-link" href="explorar.html">Consultar o acervo ↗</a></section>
 </main>
+<footer class="wrap"><a class="brand" href="#inicio">&lt;CAAPI/&gt;</a><p>Histórias da ayahuasca.</p><a href="#sources">Fontes e transparência</a><span>CAAPI · HISTÓRIAS DA AYAHUASCA</span></footer>
 </body></html>
