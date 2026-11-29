@@ -196,6 +196,7 @@ function mount(focus) {
       card.append(img);
     }
     if(node.kind==='person'&&!node.art){const badge=element('span',node.initials||node.title.split(' ').map(s=>s[0]).slice(0,2).join(''));badge.className='person-initials';badge.setAttribute('aria-hidden','true');card.append(badge);}
+    const photo=window.CaapiImageElement(node.id);if(photo)card.append(photo);
     const caption = document.createElement('div');
     caption.className = 'caption';
     const heading = element('strong', node.title);
