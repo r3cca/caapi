@@ -24,12 +24,12 @@
     "title": "Uma história sem data inaugural",
     "place": "Amazônia",
     "theme": "Memória",
-    "summary": "A história das medicinas indígenas não começa com os primeiros registros escritos por visitantes. Não há uma data inaugural estabelecida para o uso da ayahuasca.",
-    "note": "A ausência de uma data documental não equivale à ausência de história. A memória oral possui formas próprias de transmissão.",
+    "summary": "Não há uma data inaugural estabelecida para o uso da ayahuasca. Os primeiros registros escritos por visitantes não marcam o início das tradições indígenas.",
+    "note": "As tradições orais preservam e transmitem conhecimentos entre gerações.",
     "related": "oralidade",
     "subject": "A memória dos mais velhos",
     "detail": "Escutar os detentores dos conhecimentos e respeitar as condições em que desejam compartilhá-los é parte do trabalho de memória.",
-    "source": "Carta da 4ª Conferência — contexto para síntese editorial",
+    "source": "Carta da 4ª Conferência Indígena",
     "url": "https://www.buukennedy.com.br/wp-content/uploads/2022/12/Carta-da-IV-Conferencia-Indigena-da-Ayahuasca-1.pdf",
     "editorial": true
   },
@@ -44,7 +44,7 @@
     "related": "cosmologias",
     "subject": "Cosmologias amazônicas",
     "detail": "As relações entre pessoas, floresta e espiritualidade devem ser apresentadas a partir de contextos e vozes específicos, sem generalizações.",
-    "source": "Carta da 4ª Conferência — contexto para síntese editorial",
+    "source": "Carta da 4ª Conferência Indígena",
     "url": "https://www.buukennedy.com.br/wp-content/uploads/2022/12/Carta-da-IV-Conferencia-Indigena-da-Ayahuasca-1.pdf",
     "editorial": true
   },
@@ -132,7 +132,7 @@
     "summary": "Daniel Pereira de Mattos iniciou uma tradição religiosa própria em Rio Branco.",
     "note": "A Barquinha constitui uma trajetória religiosa distinta, embora compartilhe vínculos históricos com o Santo Daime.",
     "subject": "Mestre Daniel",
-    "detail": "Daniel Pereira de Mattos, conhecido como Mestre Daniel, foi o fundador dessa tradição.",
+    "detail": "Conhecido como Mestre Daniel, é a referência fundadora da Barquinha.",
     "source": "A política das religiões ayahuasqueiras brasileiras",
     "url": "https://www.scielo.br/j/rs/a/K4MWMcJxccGDN6vQTqrTZVr/?lang=pt",
     "related": "barquinha-contexto"
@@ -146,7 +146,7 @@
     "summary": "José Gabriel da Costa fundou a União do Vegetal na região do seringal Sunta.",
     "note": "A formação da UDV integra a história dos encontros culturais nas zonas de extração de borracha.",
     "subject": "Mestre Gabriel",
-    "detail": "José Gabriel da Costa, conhecido como Mestre Gabriel, é a referência fundadora da UDV.",
+    "detail": "Conhecido como Mestre Gabriel, é a referência fundadora da União do Vegetal.",
     "source": "A união do vegetal e o transe mediúnico no Brasil",
     "url": "https://www.scielo.br/j/rs/a/Wczm4tnjLgqkR8RPJX69zWc/?lang=pt",
     "related": "udv-contexto"
