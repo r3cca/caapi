@@ -1,0 +1,12 @@
+@font-face {font-family:'Instrument Serif';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fontes/instrument-serif-latin-400-normal.woff2') format('woff2')}
+@font-face {font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url('assets/fontes/instrument-serif-latin-400-italic.woff2') format('woff2')}
+@font-face {font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fontes/dm-sans-latin-400-normal.woff2') format('woff2')}
+@font-face {font-family:'DM Sans';font-weight:700;font-style:normal;font-display:swap;src:url('assets/fontes/dm-sans-latin-700-normal.woff2') format('woff2')}
+@font-face {font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fontes/ibm-plex-mono-latin-400-normal.woff2') format('woff2')}
+:root {
+  color-scheme: light;
+  --mata:#163e33; --papel:#f5f0de; --clorofila:#c0d583; --argila:#9a4a30; --tinta:#152e28; --neblina:#dde2cb;
+  --bg:var(--papel); --panel:#eeeeda; --text:var(--tinta); --dim:#405c4e;
+  --line:#9ba994; --hot:var(--argila); --amber:var(--mata); --selected:var(--neblina); --track:#a9b99f;
+  --titulo:'Instrument Serif',Georgia,serif; --leitura:'DM Sans',system-ui,sans-serif; --rotulo:'IBM Plex Mono',monospace;
+}
