@@ -419,8 +419,13 @@ function mount(focus) {
   function showSources(node) {
     const content = document.querySelector('#evidence-content');
     document.querySelector('#evidence-title').textContent = node.title;
-    content.replaceChildren(element('p',node.summary),element('p', node.context));
+    content.replaceChildren();
+    const paragraphs = [...new Set([node.summary,node.context].filter(s=>typeof s==='string'&&s.trim()).map(s=>s.trim()))];
+    for(const p of paragraphs) content.append(element('p',p));
+    const seenSources = new Set();
     for (const source of node.sources) {
+      if(!source.url || seenSources.has(source.url)) continue;
+      seenSources.add(source.url);
       const a = sourceLink(source.name + ' ↗', source.url);
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -434,7 +439,6 @@ function mount(focus) {
     }
     if (node.effect) content.append(element('p','+' + node.effect.value + ' ' + node.effect.label + ' · ' + node.effect.caption),element('p',node.effect.note));
     if (node.chronicle) content.append(sourceLink('Ler este marco no Fio da História →',node.chronicle));
-    if (node.id === 'vozes' || node.id === 'vozes-evidencia') content.append(element('p','Referência cultural: Racionais MC’s, Capítulo 4, Versículo 3, álbum Sobrevivendo no Inferno (1997).'));
     if (topic && node.chronicle && node.id !== topic.step.id && !node.id.endsWith('-evidencia')) content.append(sourceLink('Explorar o mapa deste marco →','mapa.html?marco='+node.id));
     if (node.id === 'abolicao') {
       content.append(element('h3', 'Continuar no fio da história'));
@@ -447,8 +451,6 @@ function mount(focus) {
     const related=window.LastroCatalog.neighbors(catalogId).filter(e=>window.LastroCatalog.historicalMap.some(n=>n.id===e.id));
     if(topic&&related.length){content.append(element('h3','Outros registros históricos'));for(const e of related){const record=window.LastroCatalog.historicalMap.find(n=>n.id===e.id);content.append(sourceLink(record.title+' · '+e.relation+' →','mapa.html#'+record.id));}}
     if(node.id==='territorios-quilombolas'||node.id==='quilombolas-pernambuco'){const other=node.id==='territorios-quilombolas'?'quilombolas-pernambuco':'territorios-quilombolas';const compare=sourceLink('Comparar com '+(other==='quilombolas-pernambuco'?'Pernambuco':'Brasil')+' →','mapa.html#'+other);compare.addEventListener('click',event=>{if(topic||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();document.querySelector('#evidence').close();navigate(other)});content.append(compare);}
-    const actions=window.LastroFuture.related(catalogId);
-    if(actions.length){content.append(element('h3','A história continua'));for(const item of actions){const a=sourceLink(item.title+' →','futuro.html#'+item.id);a.target='_top';content.append(a);const relation=item.relations.find(([id])=>id===catalogId);content.append(element('p',relation[1]));}}
     const portraits={
       'jose-do-patrocinio':['Retrato publicado em História da Literatura Brasileira (1916), de José Veríssimo. Domínio público; Wikimedia Commons.','https://commons.wikimedia.org/wiki/File:Jos%C3%A9_do_Patroc%C3%ADnio.jpg'],
       'luiz-gama':['Retrato do acervo do Arquivo Nacional; domínio público conforme ficha do Wikimedia Commons.','https://commons.wikimedia.org/wiki/File:Luiz_Gama_perfil.jpg']
