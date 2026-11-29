@@ -95,7 +95,7 @@
   }
 ]);
   const sources = Object.fromEntries(records.map(r => [r.id,{name:r.source,url:r.url}]));
-  const steps = records.map(r => ({...r, date:String(r.year), body:r.summary, bridge:r.note, phase:'mobilizacao', sources:[r.id]}));
+  const steps = records.filter(r => !r.editorial && Number.isInteger(Number(r.year))).sort((a,b) => Number(a.year)-Number(b.year)).map(r => ({...r, date:String(r.year), body:r.summary, bridge:r.note, phase:'mobilizacao', sources:[r.id]}));
   window.CaapiRecords = records;
   window.LastroTimeline = {sources, routes:{cartas:steps}, phases:{mobilizacao:'Conferência indígena'}, visibleRows:()=>[]};
 })();
