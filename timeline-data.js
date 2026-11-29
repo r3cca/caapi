@@ -335,6 +335,20 @@
     const k=r?.id==='borracha'?'rubber':theme==='Religiões'?'building':theme==='Documentação'||theme==='Direitos'?'archive':theme==='Conferências'||['yubaka','geracoes','nomes','mulheres'].includes(r?.id)?'meeting':theme==='Povos'||theme==='Território'?'river':theme==='Línguas'||theme==='Diversidade'?'vine':'forest';
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><rect width="320" height="160" fill="#193e34"/>'+motifs[k]+'</svg>');
   };
+  const documentaryImages = {"spruce":["Spruce Richard.jpg","Richard Spruce, 1860–1870 · Natural History Museum · domínio público","https://creativecommons.org/publicdomain/mark/1.0/"],"spruce-contexto":["Psychotria viridis (A) and Banisteriopsis caapi (B,C).png","Brito-da-Costa et al., 2020 · CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],"ancestralidade":["Ayahuasca Banisteriopsis caapi.jpg","Banisteriopsis caapi, Anthony Baratier, 2024 · CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],"ashaninka":["Asháninka.jpg","Ashaninka, Marechal Taumaturgo, 2004 · Antônio Milena/ABr · CC BY 3.0 BR","https://creativecommons.org/licenses/by/3.0/br/"],"ashaninka-contexto":["Ashaninka people on the Amônia River - Ministério da Cultura - Acre, AC.jpg","Rio Amônea, 2010 · Pedro França/MinC · CC BY 2.0 (contexto territorial)","https://creativecommons.org/licenses/by/2.0/"]};
+  window.CaapiDocumentaryImage = id => {
+    const item=documentaryImages[id];if(!item)return null;
+    const file=encodeURIComponent(item[0].replaceAll(' ','_'));
+    return {src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+file+'?width=800',credit:item[1],license:item[2],source:'https://commons.wikimedia.org/wiki/File:'+file};
+  };
+  window.CaapiImageElement = id => {
+    const data=window.CaapiDocumentaryImage(id);if(!data)return null;
+    const figure=document.createElement('figure');figure.style.cssText='margin:0 0 12px';
+    const img=document.createElement('img');img.src=data.src;img.alt=data.credit;img.loading='lazy';img.style.cssText='width:100%;max-height:220px;object-fit:contain;display:block';img.onerror=()=>figure.remove();
+    const cap=document.createElement('figcaption');cap.style.cssText='font-size:11px;line-height:1.3;margin-top:4px';
+    const link=document.createElement('a');link.href=data.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent=data.credit;
+    const license=document.createElement('a');license.href=data.license;license.textContent=' · Licença';license.target='_blank';license.rel='noopener noreferrer';cap.append(link,license);figure.append(img,cap);return figure;
+  };
   const sources = Object.fromEntries(records.map(r => [r.id,{name:r.source,url:r.url}]));
   const steps = records.filter(r => !r.editorial && Number.isInteger(Number(r.year))).sort((a,b) => Number(a.year)-Number(b.year)).map(r => ({...r, date:r.displayDate||String(r.year), body:r.summary, bridge:r.note, phase:r.year<1900?'documentacao':r.year<1980?'religioes':r.year<2017?'expansao':'mobilizacao', sources:[r.id]}));
   window.CaapiRecords = records;
