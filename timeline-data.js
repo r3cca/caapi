@@ -319,6 +319,22 @@
   }
 ]);
   records.sort((a,b)=>{const rank=r=>r.id==='ancestralidade'?-1:!r.editorial?Number(r.year):Infinity;return rank(a)-rank(b)});
+  // Ilustrações editoriais originais, não fotografias documentais.
+  const motifs = {
+    forest:'<path d="M0 105 Q45 65 90 104 T180 100 T320 90 V160 H0Z" fill="#47765e"/><path d="M35 125V45 M95 125V30 M245 125V40" stroke="#d2b77e" stroke-width="5"/><path d="M10 65L35 15 60 65 M65 55L95 5 125 55 M210 65L245 10 280 65" fill="#83a47a"/>',
+    archive:'<rect x="80" y="19" width="160" height="122" rx="8" fill="#e2c895"/><path d="M104 45H215 M104 61H201 M104 77H215 M104 93H190 M104 109H211" stroke="#796144" stroke-width="4"/>',
+    meeting:'<circle cx="160" cy="80" r="35" fill="none" stroke="#d2b77e" stroke-width="4"/><g fill="#92b58a"><circle cx="160" cy="20" r="11"/><circle cx="220" cy="56" r="11"/><circle cx="200" cy="130" r="11"/><circle cx="120" cy="130" r="11"/><circle cx="100" cy="56" r="11"/></g>',
+    vine:'<path d="M70 145Q240 110 105 75T240 15" fill="none" stroke="#c9a66a" stroke-width="8"/><g fill="#8fb48b"><ellipse cx="112" cy="104" rx="34" ry="13" transform="rotate(-28 112 104)"/><ellipse cx="175" cy="62" rx="34" ry="13" transform="rotate(25 175 62)"/><ellipse cx="214" cy="30" rx="28" ry="12" transform="rotate(-25 214 30)"/></g>',
+    river:'<path d="M-20 140Q100 30 170 95T340 20" fill="none" stroke="#81b6ae" stroke-width="40"/><path d="M-20 140Q100 30 170 95T340 20" fill="none" stroke="#b6d5c3" stroke-width="3"/>',
+    building:'<path d="M65 70L160 18 255 70Z" fill="#c9a66a"/><rect x="85" y="70" width="150" height="70" fill="#e2c895"/><rect x="143" y="94" width="34" height="46" fill="#47765e"/>',
+    rubber:'<path d="M132 0L118 160H195L180 0Z" fill="#a98253"/><path d="M135 46L180 75 137 83" fill="none" stroke="#e2c895" stroke-width="5"/><path d="M140 100H180L174 133H146Z" fill="#81b6ae"/>'
+  };
+  window.CaapiIllustration = (id) => {
+    const r=records.find(x=>x.id===id||x.related===id);
+    const theme=r?.theme||'';
+    const k=r?.id==='borracha'?'rubber':theme==='Religiões'?'building':theme==='Documentação'||theme==='Direitos'?'archive':theme==='Conferências'||['yubaka','geracoes','nomes','mulheres'].includes(r?.id)?'meeting':theme==='Povos'||theme==='Território'?'river':theme==='Línguas'||theme==='Diversidade'?'vine':'forest';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><rect width="320" height="160" fill="#193e34"/>'+motifs[k]+'</svg>');
+  };
   const sources = Object.fromEntries(records.map(r => [r.id,{name:r.source,url:r.url}]));
   const steps = records.filter(r => !r.editorial && Number.isInteger(Number(r.year))).sort((a,b) => Number(a.year)-Number(b.year)).map(r => ({...r, date:r.displayDate||String(r.year), body:r.summary, bridge:r.note, phase:r.year<1900?'documentacao':r.year<1980?'religioes':r.year<2017?'expansao':'mobilizacao', sources:[r.id]}));
   window.CaapiRecords = records;
