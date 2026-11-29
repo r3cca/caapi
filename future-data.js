@@ -1,8 +1,8 @@
 (() => {
   const items = window.CaapiRecords.map(r=>({
-    id:'carta-'+r.year,title:r.source,category:r.theme,kind:'Carta pública',location:r.place,
-    description:r.note,source:'Participantes da conferência de '+r.year,url:r.url,
-    relations:[[r.id,r.summary],[r.related,r.detail]]
+    id:'fonte-'+r.id,title:r.source,category:r.theme,kind:['yubaka','geracoes','nomes','ancestralidade','diversidade','territorio','mulheres','direitos'].includes(r.id)?'Carta pública':'Documento de referência',location:r.place,
+    description:r.note,source:r.source,url:r.url,
+    relations:[[r.id,'Documento de referência para '+r.title+'.'],[r.related,'Documento de referência para '+r.subject+'.']]
   }));
   function search(query='',category='',kind='',context='') {
     const lower=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
