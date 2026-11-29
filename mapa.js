@@ -187,12 +187,12 @@ function mount(focus) {
     card.style.left = node.x + 'px';
     card.style.top = node.y + 'px';
     card.dataset.nodeId = node.id;
-    if (node.art || window.CaapiIllustration) {
+    if (node.art) {
       const img = document.createElement('img');
       img.alt = '';
-      img.src = node.art ? 'assets/mapa/' + node.art + '.webp' : window.CaapiIllustration(node.id);
+      img.src = 'assets/mapa/' + node.art + '.webp';
       img.style.cssText='width:100%;height:88px;object-fit:cover;display:block';
-      img.title='Ilustração editorial, não registro documental';
+
       card.append(img);
     }
     if(node.kind==='person'&&!node.art){const badge=element('span',node.initials||node.title.split(' ').map(s=>s[0]).slice(0,2).join(''));badge.className='person-initials';badge.setAttribute('aria-hidden','true');card.append(badge);}
