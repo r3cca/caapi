@@ -44,13 +44,13 @@
   const mapLink=el('a','source-button','Percorrer o mapa deste marco →');mapLink.href='mapa.html?marco='+s.id;
   p.append(mapLink);
   const meta=el('div','event-meta'),chip=el('span','phase-chip',D.phases[s.phase]);meta.append(chip,el('span','event-date',s.date));
-  const h=el('h3',null,s.title);h.id='event-title';h.tabIndex=-1;p.append(meta,h);const photo=window.CaapiImageElement(s.id);if(photo)p.append(photo);p.append(el('p','event-body',s.body));renderChart(s,p);
+  const h=el('h3',null,s.title);h.id='event-title';h.tabIndex=-1;p.append(meta,h);const photo=window.CaapiImageElement(s.id);if(photo){photo.querySelector('figcaption')?.remove();photo.querySelector('img').style.cssText='display:block;width:100%;max-height:360px;object-fit:contain;background:#e5e2d8';p.append(photo);}p.append(el('p','event-body',s.body));renderChart(s,p);
   if(s.effect){const e=el('div','evidence');e.append(el('strong',null,'Efeito estimado da política'),el('div','feature-number','+'+s.effect.value+' '+s.effect.label),el('p','feature-label',s.effect.caption),el('p','chart-note',s.effect.note));p.append(e)}
   if(s.study||s.missing){const e=el('div','evidence');e.append(el('strong',null,s.study?'Evidência de avaliação de impacto':'Lacuna de evidência'),el('p',null,s.study?'Estudo quase experimental: diferenças em diferenças. Escopo: programas anteriores à Lei de Cotas.':'Não apresentamos números de impacto pós-2024 sem dados comparáveis validados.'));p.append(e)}
   const bridge=el('div','bridge');bridge.append(el('strong',null,'Como isso se conecta à história?'),el('p',null,s.bridge));p.append(bridge);
   const details=el('details'),summary=el('summary',null,'Fontes e referências');details.append(summary);
   if(s.cultural)details.append(el('p','chart-note','Referência cultural: Racionais MC’s, Capítulo 4, Versículo 3, Sobrevivendo no Inferno, 1997. Sem reprodução de letras.'));
-  const ul=el('ul');s.sources.forEach(id=>{const li=el('li');li.append(sourceLink(id));ul.append(li)});details.append(ul);p.append(details);
+  const ul=el('ul');s.sources.forEach(id=>{const li=el('li');li.append(sourceLink(id));ul.append(li)});details.append(ul);const imageData=window.CaapiDocumentaryImage(s.id);if(imageData){details.append(el('h4',null,'Créditos da imagem'),el('p',null,imageData.credit));for(const [label,url] of [['Imagem original ↗',imageData.source],['Licença ↗',imageData.license]]){const link=el('a','source-link',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';details.append(link);}}p.append(details);
  }
  function go(i,focus=false,record=true){index=Math.max(0,Math.min(route().length-1,i));selected=Math.max(0,D.visibleRows(step()).length-1);renderControls();renderRail();renderDetail();if(record){const hash='#'+theme+'/'+step().id;if(location.hash!==hash)history.pushState(null,'',hash)}if(focus)$('event-title').focus()}
  function loadHash(){const [t,id]=location.hash.slice(1).split('/');theme=Object.hasOwn(D.routes,t)?t:'cartas';const i=route().findIndex(s=>s.id===id);go(i<0?0:i,false,false)}
