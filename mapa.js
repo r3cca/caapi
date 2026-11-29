@@ -196,7 +196,16 @@ function mount(focus) {
       card.append(img);
     }
     if(node.kind==='person'&&!node.art){const badge=element('span',node.initials||node.title.split(' ').map(s=>s[0]).slice(0,2).join(''));badge.className='person-initials';badge.setAttribute('aria-hidden','true');card.append(badge);}
-    const photo=window.CaapiImageElement(node.id);if(photo)card.append(photo);
+    const photo=window.CaapiImageElement(node.id);
+    if(photo){
+      card.querySelectorAll(':scope > img, :scope > .person-initials').forEach(e=>e.remove());
+      photo.querySelector('figcaption')?.remove();
+      photo.className='documentary-photo';
+      photo.style.cssText='margin:-15px -15px 12px;overflow:hidden;background:#e5e2d8';
+      const image=photo.querySelector('img');
+      image.style.cssText='display:block;width:100%;height:176px;max-height:none;object-fit:contain';
+      card.append(photo);
+    }
     const caption = document.createElement('div');
     caption.className = 'caption';
     const heading = element('strong', node.title);
@@ -434,6 +443,13 @@ function mount(focus) {
       a.rel = 'noopener noreferrer';
       content.append(a);
     }
+    const documentary=window.CaapiDocumentaryImage(node.id);
+    if(documentary){
+      content.append(element('h3','Créditos da imagem'),element('p',documentary.credit));
+      for(const [label,url] of [['Consultar imagem original ↗',documentary.source],['Consultar licença ↗',documentary.license]]){
+        const link=sourceLink(label,url);link.target='_blank';link.rel='noopener noreferrer';content.append(link);
+      }
+    }
     if (node.chart) {
       content.append(element('h3',node.chart.title));
       const data = document.createElement('ul');
@@ -460,7 +476,7 @@ function mount(focus) {
     };
     if(portraits[node.id]){const [credit,url]=portraits[node.id];content.append(element('h3','Retrato documental'),element('p',credit));const photo=sourceLink('Consultar fotografia e ficha de crédito ↗',url);photo.target='_blank';photo.rel='noopener noreferrer';content.append(photo);}
     else if(node.kind==='person'&&!node.art)content.append(element('small','Identificação tipográfica; retrato documental ainda não curado.'));
-    if (node.art) content.append(element('small', 'Gravuras ilustrativas do protótipo; não são fotografias documentais.'));
+    if (node.art && !documentary) content.append(element('small', 'Gravuras ilustrativas do protótipo; não são fotografias documentais.'));
     document.querySelector('#evidence').showModal();
   }
 
