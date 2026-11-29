@@ -94,8 +94,109 @@
     "editorial": true
   }
 ]);
+  records.push(...[
+  {
+    "year": 1851,
+    "id": "spruce",
+    "title": "Registros botânicos de Richard Spruce",
+    "place": "Rio Negro",
+    "theme": "Documentação",
+    "summary": "O naturalista britânico registrou conhecimentos sobre o caapi entre povos da região do Rio Negro.",
+    "note": "O registro europeu documenta conhecimentos preexistentes; não representa sua descoberta.",
+    "subject": "Conhecimentos anteriores aos registros",
+    "detail": "As tradições indígenas não começam com a documentação botânica.",
+    "source": "Daime Luz — panorama histórico",
+    "url": "https://daime.com.br/sobre-a-ayahuasca",
+    "related": "spruce-contexto"
+  },
+  {
+    "year": 1930,
+    "id": "alto-santo",
+    "title": "Formação do Santo Daime",
+    "place": "Rio Branco, Acre",
+    "theme": "Religiões",
+    "summary": "Raimundo Irineu Serra organizou uma tradição religiosa em Rio Branco, no contexto de encontros culturais da Amazônia.",
+    "note": "A história do Santo Daime é distinta das tradições indígenas que já existiam.",
+    "subject": "Mestre Irineu",
+    "detail": "Migrante maranhense, Raimundo Irineu Serra tornou-se referência espiritual da tradição do Alto Santo.",
+    "source": "A união do vegetal e o transe mediúnico no Brasil",
+    "url": "https://www.scielo.br/j/rs/a/Wczm4tnjLgqkR8RPJX69zWc/?lang=pt",
+    "related": "alto-santo-contexto"
+  },
+  {
+    "year": 1945,
+    "id": "barquinha",
+    "title": "Formação da Barquinha",
+    "place": "Rio Branco, Acre",
+    "theme": "Religiões",
+    "summary": "Daniel Pereira de Mattos iniciou uma tradição religiosa própria em Rio Branco.",
+    "note": "A Barquinha constitui uma trajetória religiosa distinta, embora compartilhe vínculos históricos com o Santo Daime.",
+    "subject": "Mestre Daniel",
+    "detail": "Daniel Pereira de Mattos, conhecido como Mestre Daniel, foi o fundador dessa tradição.",
+    "source": "A política das religiões ayahuasqueiras brasileiras",
+    "url": "https://www.scielo.br/j/rs/a/K4MWMcJxccGDN6vQTqrTZVr/?lang=pt",
+    "related": "barquinha-contexto"
+  },
+  {
+    "year": 1961,
+    "id": "udv",
+    "title": "Fundação da União do Vegetal",
+    "place": "Fronteira Brasil–Bolívia",
+    "theme": "Religiões",
+    "summary": "José Gabriel da Costa fundou a União do Vegetal na região do seringal Sunta.",
+    "note": "A formação da UDV integra a história dos encontros culturais nas zonas de extração de borracha.",
+    "subject": "Mestre Gabriel",
+    "detail": "José Gabriel da Costa, conhecido como Mestre Gabriel, é a referência fundadora da UDV.",
+    "source": "A união do vegetal e o transe mediúnico no Brasil",
+    "url": "https://www.scielo.br/j/rs/a/Wczm4tnjLgqkR8RPJX69zWc/?lang=pt",
+    "related": "udv-contexto"
+  },
+  {
+    "year": 1974,
+    "id": "cefluris",
+    "title": "Criação do CEFLURIS",
+    "place": "Acre",
+    "theme": "Religiões",
+    "summary": "Sebastião Mota de Melo fundou uma organização religiosa ligada à tradição do Santo Daime.",
+    "note": "A criação evidencia a existência de diferentes trajetórias institucionais dentro do universo daimista.",
+    "subject": "Sebastião Mota de Melo",
+    "detail": "Conhecido como Padrinho Sebastião, tornou-se uma liderança de uma vertente daimista.",
+    "source": "A união do vegetal e o transe mediúnico no Brasil",
+    "url": "https://www.scielo.br/j/rs/a/Wczm4tnjLgqkR8RPJX69zWc/?lang=pt",
+    "related": "cefluris-contexto"
+  },
+  {
+    "year": 1980,
+    "id": "expansao",
+    "title": "Expansão a partir dos anos 1980",
+    "place": "Brasil e exterior",
+    "theme": "Circulação",
+    "summary": "A partir da década de 1980, tradições religiosas ayahuasqueiras passaram a circular mais amplamente fora da Amazônia.",
+    "note": "A expansão suscita questões sobre transmissão, reconhecimento e contexto cultural.",
+    "subject": "Intercâmbios culturais",
+    "detail": "A circulação de tradições não torna equivalentes suas diferentes origens e formas de organização.",
+    "source": "O uso ritual da ayahuasca — EDUFBA",
+    "url": "https://repositorio.ufba.br/ri/bitstream/ri/33646/1/O%20uso%20ritual%20da%20ayahuasca-repositorio.pdf",
+    "related": "expansao-contexto"
+  },
+  {
+    "year": 2010,
+    "id": "conad",
+    "title": "Resolução CONAD nº 1/2010",
+    "place": "Brasil",
+    "theme": "Direitos",
+    "summary": "Em 25 de janeiro de 2010, o CONAD estabeleceu diretrizes relativas ao uso religioso da ayahuasca.",
+    "note": "A resolução trata do contexto religioso e não constitui autorização geral para qualquer finalidade.",
+    "subject": "Regulamentação e liberdade religiosa",
+    "detail": "O documento apresenta princípios de responsabilidade para instituições religiosas.",
+    "source": "Ministério da Justiça — Resolução CONAD nº 1/2010",
+    "url": "https://www.gov.br/mj/pt-br/assuntos/sua-protecao/politicas-sobre-drogas/subcapas-senad/conad/atos-do-conad-1/2010/11___resolucao_n__01_2010___conad.pdf",
+    "related": "conad-contexto"
+  }
+]);
+  records.sort((a,b)=>{const rank=r=>r.id==='ancestralidade'?-1:!r.editorial?Number(r.year):Infinity;return rank(a)-rank(b)});
   const sources = Object.fromEntries(records.map(r => [r.id,{name:r.source,url:r.url}]));
-  const steps = records.filter(r => !r.editorial && Number.isInteger(Number(r.year))).sort((a,b) => Number(a.year)-Number(b.year)).map(r => ({...r, date:String(r.year), body:r.summary, bridge:r.note, phase:'mobilizacao', sources:[r.id]}));
+  const steps = records.filter(r => !r.editorial && Number.isInteger(Number(r.year))).sort((a,b) => Number(a.year)-Number(b.year)).map(r => ({...r, date:String(r.year), body:r.summary, bridge:r.note, phase:r.year<1900?'documentacao':r.year<1980?'religioes':r.year<2017?'expansao':'mobilizacao', sources:[r.id]}));
   window.CaapiRecords = records;
-  window.LastroTimeline = {sources, routes:{cartas:steps}, phases:{mobilizacao:'Conferência indígena'}, visibleRows:()=>[]};
+  window.LastroTimeline = {sources, routes:{cartas:steps}, phases:{documentacao:'Documentação histórica',religioes:'Tradições religiosas',expansao:'Expansão e direitos',mobilizacao:'Conferência indígena'}, visibleRows:()=>[]};
 })();
