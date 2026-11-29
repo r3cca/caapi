@@ -199,7 +199,11 @@ function mount(focus) {
     const heading = element('strong', node.title);
     heading.id = 'titulo-' + node.id;
     card.setAttribute('aria-labelledby',heading.id);
-    caption.append(element('small', node.date), heading, element('p', node.summary));
+    const record = window.CaapiRecords.find(r => r.id === node.group || r.related === node.id);
+    caption.append(heading);
+    if (record) caption.append(element('span',record.place));
+    caption.append(element('small',node.date+' / '+(node.main?'Conferência':'Tema')));
+    if (!node.main) caption.append(element('p',node.summary));
     const evidence = element('button', 'Ver fontes e dados');
     evidence.className = 'source';
     evidence.hidden = true;
@@ -280,6 +284,8 @@ function mount(focus) {
   window.addEventListener('resize',onResize);
 
   function groupIds(id) {
+    if (!topic && byId.get(id)?.main && viewport.clientWidth >= 700) return nodes.filter(n => n.main).map(n => n.id);
+    if (!topic && byId.get(id)?.main) return [id];
     const group=byId.get(id)?.group;
     return nodes.filter(n=>n.group===group).map(n=>n.id);
   }
@@ -312,6 +318,10 @@ function mount(focus) {
     for (const marker of document.querySelectorAll('[data-period]')) {
       const selected=marker.dataset.period===period;marker.setAttribute('aria-current',selected?'step':'false');if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
     }
+    const selected = byId.get(id);
+    document.querySelector('#registro-data').textContent = selected.date+' / '+selected.sources[0].name;
+    document.querySelector('#registro-titulo').textContent = selected.title;
+    document.querySelector('#registro-carta').href = selected.sources[0].url;
     routes.replaceChildren();
     for (const key of neighbors.get(id)) {
       const button = element('button', '');
@@ -409,7 +419,7 @@ function mount(focus) {
   function showSources(node) {
     const content = document.querySelector('#evidence-content');
     document.querySelector('#evidence-title').textContent = node.title;
-    content.replaceChildren(element('p', node.context));
+    content.replaceChildren(element('p',node.summary),element('p', node.context));
     for (const source of node.sources) {
       const a = sourceLink(source.name + ' ↗', source.url);
       a.target = '_blank';

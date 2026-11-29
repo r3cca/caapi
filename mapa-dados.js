@@ -5,12 +5,9 @@ export const groups=window.CaapiRecords.map(r=>({id:r.id,label:String(r.year),id
 export const periods=groups.map(g=>g.id);
 const geometry=new Map();
 groups.forEach((g,i)=>{
- const offsets=[0,100,-40,130,-60,35,100,-45,65,-80];
- const heights=[530,620,475,550,650,535,455,590,610,480];
- const slopes=[.12,-.32,.26,.08,-.25,-.18,.24,.06,-.29,.22];
- const x=600+i*1100+(offsets[i%offsets.length]||0),y=heights[i%heights.length];
- const slots=[[0,0],[-250,-300],[250,-300],[0,330]];
- g.ids.forEach((id,j)=>geometry.set(id,{x:x+slots[j][0],y:y+slots[j][1],group:g.id,main:j===0,slope:slopes[i%slopes.length]}));
+ const x=440+i*360,y=530+(i%2)*95;
+ const slots=[[0,0],[0,-330]];
+ g.ids.forEach((id,j)=>geometry.set(id,{x:x+slots[j][0],y:y+slots[j][1],group:g.id,main:j===0,slope:0}));
 });
 export const width=groups.length*1100+900,height=1400;
 export const nodes=C.historicalMap.map(record=>({
