@@ -194,9 +194,133 @@
     "related": "conad-contexto"
   }
 ]);
+  records.push(...[
+  {
+    "year": 1690,
+    "id": "missoes",
+    "title": "Relatos missionários dos séculos XVII e XVIII",
+    "place": "Amazônia",
+    "theme": "Documentação",
+    "summary": "Textos missionários do final do século XVII e início do XVIII registram práticas indígenas com a bebida.",
+    "note": "Esses documentos refletem perspectivas coloniais, não a origem das tradições.",
+    "subject": "Olhares coloniais",
+    "detail": "Ler esses registros exige distinguir a interpretação missionária dos saberes dos próprios povos.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10395591/",
+    "source": "Lima e Marinho (2023)",
+    "related": "missoes-contexto",
+    "editorial": false,
+    "displayDate": "Final do séc. XVII – séc. XVIII"
+  },
+  {
+    "year": 1870,
+    "id": "borracha",
+    "title": "Expansão da economia da borracha",
+    "place": "Amazônia",
+    "theme": "Território",
+    "summary": "A expansão dos seringais transformou territórios e relações sociais na Amazônia nas últimas décadas do século XIX.",
+    "note": "A circulação de conhecimentos ocorreu em contextos também marcados por exploração e violência.",
+    "subject": "Resistência territorial",
+    "detail": "Os povos indígenas mantiveram e transformaram seus conhecimentos diante das pressões coloniais.",
+    "url": "https://www.academia.edu/38041395/Yubaka_Hayr%C3%A1_Notas_sobre_a_Confer%C3%AAncia_Indigena_da_Ayahuasca",
+    "source": "Silva (2018), Campos",
+    "related": "borracha-contexto",
+    "editorial": false,
+    "displayDate": "Final do séc. XIX"
+  },
+  {
+    "year": 2025,
+    "id": "quinta",
+    "title": "V Conferência Indígena da Ayahuasca",
+    "place": "Terra Indígena Rio Gregório, Acre",
+    "theme": "Conferências",
+    "summary": "De 24 a 30 de janeiro de 2025, representantes indígenas reuniram-se na Aldeia Sagrada do povo Yawanawa.",
+    "note": "A carta coletiva dá continuidade às deliberações das quatro conferências anteriores.",
+    "subject": "Articulação internacional",
+    "detail": "O encontro reuniu representantes de povos de diferentes países e organizações indígenas.",
+    "url": "https://cartasindigenasaobrasil.com.br/cartas/da-v-conferencia-indigena-da-ayahuasca-para-o-brasil/",
+    "source": "Carta coletiva da V Conferência (2025)",
+    "related": "quinta-contexto",
+    "editorial": false
+  },
+  {
+    "year": "Tradições vivas",
+    "id": "huni-kuin",
+    "title": "Huni Kuin",
+    "place": "Amazônia",
+    "theme": "Povos",
+    "summary": "Nixi pae é uma denominação associada aos Huni Kuin na literatura histórica.",
+    "note": "A terminologia deve ser respeitada em seu contexto linguístico.",
+    "subject": "Nixi pae",
+    "detail": "O nome não substitui a diversidade de práticas e conhecimentos das comunidades.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10395591/",
+    "source": "Lima e Marinho (2023)",
+    "related": "huni-kuin-contexto",
+    "editorial": true
+  },
+  {
+    "year": "Tradições vivas",
+    "id": "yawanawa",
+    "title": "Yawanawá",
+    "place": "Terra Indígena Rio Gregório, Acre",
+    "theme": "Povos",
+    "summary": "O povo Yawanawá recebeu a quinta conferência em 2025.",
+    "note": "A carta registra a participação de organizações Yawanawa na coordenação.",
+    "subject": "Uni",
+    "detail": "Uni é uma das denominações registradas na literatura para essa tradição.",
+    "url": "https://cartasindigenasaobrasil.com.br/cartas/da-v-conferencia-indigena-da-ayahuasca-para-o-brasil/",
+    "source": "Carta coletiva da V Conferência (2025)",
+    "related": "yawanawa-contexto",
+    "editorial": true
+  },
+  {
+    "year": "Tradições vivas",
+    "id": "ashaninka",
+    "title": "Ashaninka",
+    "place": "Brasil e Peru",
+    "theme": "Povos",
+    "summary": "Representantes Ashaninka da Apiwtxa e da Selva Central peruana participaram da quinta conferência.",
+    "note": "A participação transfronteiriça evidencia articulações entre comunidades.",
+    "subject": "Kamarãpi",
+    "detail": "A denominação aparece na carta coletiva de 2025.",
+    "url": "https://cartasindigenasaobrasil.com.br/cartas/da-v-conferencia-indigena-da-ayahuasca-para-o-brasil/",
+    "source": "Carta coletiva da V Conferência (2025)",
+    "related": "ashaninka-contexto",
+    "editorial": true
+  },
+  {
+    "year": "Tradições vivas",
+    "id": "shipibo",
+    "title": "Shipibo-Konibo",
+    "place": "Peru",
+    "theme": "Povos",
+    "summary": "A associação ASOMASHK participou da quinta conferência indígena.",
+    "note": "A carta registra a participação de representantes dos médicos ancestrais Shipibo-Konibo.",
+    "subject": "Organização dos saberes",
+    "detail": "O acervo reconhece a representação coletiva sem atribuir conhecimentos reservados às comunidades.",
+    "url": "https://cartasindigenasaobrasil.com.br/cartas/da-v-conferencia-indigena-da-ayahuasca-para-o-brasil/",
+    "source": "Carta coletiva da V Conferência (2025)",
+    "related": "shipibo-contexto",
+    "editorial": true
+  },
+  {
+    "year": "Tradições vivas",
+    "id": "baniwa",
+    "title": "Baniwa",
+    "place": "Amazônia",
+    "theme": "Povos",
+    "summary": "Caapi é uma denominação associada aos Baniwa na literatura consultada.",
+    "note": "Cada denominação deve permanecer ligada aos seus contextos culturais.",
+    "subject": "Caapi e diversidade",
+    "detail": "O nome do acervo não implica que todas as tradições sejam iguais.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10395591/",
+    "source": "Lima e Marinho (2023)",
+    "related": "baniwa-contexto",
+    "editorial": true
+  }
+]);
   records.sort((a,b)=>{const rank=r=>r.id==='ancestralidade'?-1:!r.editorial?Number(r.year):Infinity;return rank(a)-rank(b)});
   const sources = Object.fromEntries(records.map(r => [r.id,{name:r.source,url:r.url}]));
-  const steps = records.filter(r => !r.editorial && Number.isInteger(Number(r.year))).sort((a,b) => Number(a.year)-Number(b.year)).map(r => ({...r, date:String(r.year), body:r.summary, bridge:r.note, phase:r.year<1900?'documentacao':r.year<1980?'religioes':r.year<2017?'expansao':'mobilizacao', sources:[r.id]}));
+  const steps = records.filter(r => !r.editorial && Number.isInteger(Number(r.year))).sort((a,b) => Number(a.year)-Number(b.year)).map(r => ({...r, date:r.displayDate||String(r.year), body:r.summary, bridge:r.note, phase:r.year<1900?'documentacao':r.year<1980?'religioes':r.year<2017?'expansao':'mobilizacao', sources:[r.id]}));
   window.CaapiRecords = records;
   window.LastroTimeline = {sources, routes:{cartas:steps}, phases:{documentacao:'Documentação histórica',religioes:'Tradições religiosas',expansao:'Expansão e direitos',mobilizacao:'Conferência indígena'}, visibleRows:()=>[]};
 })();
