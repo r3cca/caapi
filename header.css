@@ -1,4 +1,4 @@
-/* Shared navigation for every LASTRO page. No page-specific layout dependencies. */
+/* Shared navigation for every CAAPI page. No page-specific layout dependencies. */
 .site-header{
   box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;gap:24px;width:min(1240px,calc(100% - 64px));margin-inline:auto;
