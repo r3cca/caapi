@@ -350,6 +350,8 @@
   Object.assign(documentaryImages,{"autonomia":["Ashaninka people - Ministério da Cultura - Acre, AC (74).jpg","Roda de conversa entre lideranças indígenas e representantes do governo do Acre, 2010 · Pedro França/MinC · contexto de participação política, não registro da IV conferência","https://creativecommons.org/licenses/by/2.0/"]});
   Object.assign(documentaryImages,{"alto-santo-contexto":["Estrela Santo Daime.jpg","Estrela dos fardados do Santo Daime, 2010 · Tonelada · CC BY-SA 3.0; contexto simbólico, não retrato de Mestre Irineu","https://creativecommons.org/licenses/by-sa/3.0/"],"cefluris":["Santo Cruzeiro.png","Santo Cruzeiro, símbolo da tradição daimista, 2010 · Tonelada · CC BY-SA 3.0; contexto religioso, não registro da fundação do CEFLURIS","https://creativecommons.org/licenses/by-sa/3.0/"]});
   const founderPortraits = {
+    'barquinha': ['assets/IMG_3873.jpeg','Barquinha — fotografia fornecida para o acervo CAAPI'],
+    'udv': ['assets/IMG_3875.jpeg','União do Vegetal — fotografia fornecida para o acervo CAAPI'],
     'alto-santo': ['assets/IMG_3872.jpeg','Fotografia histórica da comunidade do Santo Daime, fornecida para o acervo CAAPI'],
     'alto-santo-contexto': ['assets/mestre-irineu.jpg','Mestre Irineu — retrato fornecido para o acervo CAAPI'],
     'barquinha-contexto': ['assets/mestre-daniel.jpg','Mestre Daniel — retrato fornecido para o acervo CAAPI'],
