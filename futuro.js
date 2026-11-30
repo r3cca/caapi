@@ -13,7 +13,7 @@ function clearContext(){context='';const u=new URL(location.href);u.searchParams
 function render(){
   banner.replaceChildren();banner.hidden=!context;
   if(context){banner.append(el('strong','Conectado a: '+byId.get(context).title));const b=el('button','Ver todos os documentos');b.type='button';b.addEventListener('click',clearContext);banner.append(b)}
-  const matches=F.search(q.value,category.value,kind.value,context);
+  const matches=F.search(q.value,category.value,kind.value,context).slice().sort((a,b)=>($('directory-sort').value==='kind'?a.kind.localeCompare(b.kind,'pt-BR'):0)||a.title.localeCompare(b.title,'pt-BR'));
   $('directory-count').textContent=matches.length+' de '+F.items.length+' documentos encontrados';
   results.replaceChildren();
   for(const button of document.querySelectorAll('[data-category]'))button.setAttribute('aria-pressed',String(button.dataset.category===category.value));
@@ -28,7 +28,7 @@ function render(){
     const a=link('Abrir documento ↗',item.url,true);a.classList.add('official');card.append(a);results.append(card);
   }
 }
-for(const control of [q,category,kind])control.addEventListener(control===q?'input':'change',render);
+for(const control of [q,category,kind,$('directory-sort')])control.addEventListener(control===q?'input':'change',render);
 $('directory-clear').addEventListener('click',()=>{q.value='';category.value='';kind.value='';clearContext();q.focus()});
 for(const b of document.querySelectorAll('[data-category]'))b.addEventListener('click',()=>{category.value=b.dataset.category;kind.value='';q.value='';clearContext();document.getElementById('buscar').scrollIntoView({behavior:'auto'});category.focus({preventScroll:true})});
 render();

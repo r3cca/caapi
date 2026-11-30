@@ -3,7 +3,7 @@
  const C=window.LastroCatalog,$=id=>document.getElementById(id);
  const byId=new Map(C.nodes.map(n=>[n.id,n])),metricById=new Map(C.metrics.map(m=>[m.id,m]));
  const themes={todos:'Tudo',historia:'História',cartas:'Conferências',saberes:'Saberes'};
- let topic='todos',route=null,active='yubaka',metric=null;
+ let topic='todos',route=null,active='ancestralidade',metric=null;
  const fmt=v=>v.toLocaleString('pt-BR')+'%';
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
  function btn(cls,text,fn){const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b}
@@ -13,7 +13,7 @@
   const list=C.search($('search').value,topic);$('result-count').textContent=list.length+' '+(list.length===1?'resultado':'resultados');
   box.replaceChildren();
   if(!list.length)$('results').append(el('p','note','Nenhum resultado. Tente outro termo ou limpe os filtros.'));
-  list.forEach(n=>{const b=btn('result',undefined,()=>select(n.id,true));b.setAttribute('aria-current',String(n.id===active));b.append(el('small',null,n.kind+' · '+n.date),el('strong',null,n.title));box.append(b)});
+  list.forEach(n=>{const b=btn('result',undefined,()=>select(n.id,true));b.setAttribute('aria-current',String(n.id===active));const photo=window.CaapiImageElement(n.id);if(photo){photo.querySelector('figcaption')?.remove();b.append(photo)}b.append(el('small',null,n.kind+' · '+n.date),el('strong',null,n.title));box.append(b)});
   box.scrollTop=revealActive===true?previousTop:0;
   if(revealActive===true){const selected=box.querySelector('[aria-current="true"]');if(selected){const outer=box.getBoundingClientRect(),inner=selected.getBoundingClientRect();if(inner.top<outer.top)box.scrollTop+=inner.top-outer.top-4;else if(inner.bottom>outer.bottom)box.scrollTop+=inner.bottom-outer.bottom+4;}}
  }
@@ -33,18 +33,18 @@
   const n=byId.get(active),p=$('node-detail');p.replaceChildren();
   const title=el('h3',null,n.title);title.id='node-title';title.tabIndex=-1;
   p.append(el('p','eyebrow',themes[n.topic].toUpperCase()+' / '+n.kind.toUpperCase()+' / '+n.date),title,el('p',null,n.summary));
-  renderMetrics(n,p);p.append(el('p','note',n.note));
+  const photo=window.CaapiImageElement(n.id);if(photo){photo.querySelector('figcaption')?.remove();p.insertBefore(photo,p.querySelector('p:not(.eyebrow)'))}renderMetrics(n,p);p.append(el('p','note',n.note));
   const s=el('div','node-source');n.sources.forEach(id=>s.append(anchor(C.sources[id])));
-  if(n.id==='racionais')s.append(el('p','feature-label',"Referência cultural: Racionais MC's, Sobrevivendo no Inferno, 1997."));
+
   p.append(s);
   if(n.mapHref){const a=el('a','source-link','Explorar mapa histórico ↗');a.href=n.mapHref;p.append(a)}
   for(const ref of n.timelineRefs||[]){const a=el('a','source-link',ref.date+' · '+ref.title+' ↗');a.href='historia.html#'+ref.theme+'/'+ref.id;p.append(a);const map=el('a','source-link','Mapa deste marco ↗');map.href='mapa.html?marco='+ref.id;p.append(map)}
   const actions=window.LastroFuture.related(n.id);if(actions.length){const a=el('a','source-link','Documentos relacionados ('+actions.length+') ↗');a.href='futuro.html?marco='+encodeURIComponent(n.id)+'#buscar';p.append(a)}
-  if(n.topic==='educacao'){const a=el('a','source-link','Abrir jornada original de educação ↗');a.href='index.html#journey';p.append(a)}
+
  }
  function renderGraph(){
   const n=byId.get(active),g=$('graph'),neighbors=el('div','graph-neighbors');g.replaceChildren(el('div','graph-center',n.title),neighbors);
-  C.neighbors(active).forEach(e=>{const row=el('div','graph-branch'),b=btn('graph-node',undefined,()=>select(e.id,true));b.append(el('small',null,e.relation),el('strong',null,byId.get(e.id).title));row.append(b);neighbors.append(row)});
+  C.neighbors(active).forEach(e=>{const row=el('div','graph-branch'),b=btn('graph-node',undefined,()=>select(e.id,true));const photo=window.CaapiImageElement(e.id);if(photo){photo.querySelector('figcaption')?.remove();b.append(photo)}b.append(el('small',null,e.relation),el('strong',null,byId.get(e.id).title));row.append(b);neighbors.append(row)});
  }
  function renderRoute(){
   const box=$('route-status');box.hidden=!route;box.replaceChildren();if(!route)return;
@@ -68,6 +68,6 @@
  document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic)));
  document.querySelectorAll('[data-route]').forEach(b=>{const count=C.routes[b.dataset.route].length;b.querySelector('span').textContent=count+' '+(count===1?'conteúdo':'conteúdos')+' · Explorar →';b.disabled=!count;});
  document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>{route=b.dataset.route;$('search').value='';setTopic(route);select(C.routes[route][0],true);$('route-status').scrollIntoView({block:'start',behavior:'smooth'})}));
- function fromHash(){const id=location.hash.slice(1);select(byId.has(id)?id:'yubaka',false,'none')}
+ function fromHash(){const id=location.hash.slice(1);select(byId.has(id)?id:'ancestralidade',false,'none')}
  window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);fromHash();
 })();
