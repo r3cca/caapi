@@ -63,9 +63,9 @@ function mount(focus) {
     return {...seed,nodes,edges,relations,questions};
   })();
   const {nodes, edges, questions} = topic || abolition;
-  if(!topic){const bar=document.querySelector('.periods');bar.replaceChildren();bar.classList.add('continuous-periods');bar.setAttribute('aria-label','Núcleos temáticos');for(const g of abolition.groups){if(g.label==='Tradições vivas' && bar.querySelector('[data-living]'))continue;const b=element('button',g.label);b.type='button';b.dataset.period=g.id;if(g.label==='Tradições vivas'){b.dataset.living='true';b.setAttribute('aria-label','Tradições vivas — explorar povos e conhecimentos');}bar.append(b)}}
+  if(!topic){const bar=document.querySelector('.periods');bar.replaceChildren();bar.classList.add('continuous-periods');bar.setAttribute('aria-label','Percursos de conhecimento');for(const g of abolition.groups){if(g.label==='Tradições vivas' && bar.querySelector('[data-living]'))continue;const b=element('button',g.label);b.type='button';b.dataset.period=g.id;if(g.label==='Tradições vivas'){b.dataset.living='true';b.setAttribute('aria-label','Tradições vivas — explorar povos e conhecimentos');}bar.append(b)}}
   if (topic) {
-    const title = 'Conferências' + ' · ' + topic.center.title;
+    const title = 'História da ayahuasca' + ' · ' + topic.center.title;
     document.title = title + ' — CAAPI';
     const heading = document.querySelector('h1');
     heading.className = 'topic-title';
@@ -108,7 +108,7 @@ function mount(focus) {
 
   function destinationLabel(id) {
     const node = byId.get(id);
-    return node.mapDate + ' · ' + 'Conferências';
+    return node.mapDate + ' · ' + 'História da ayahuasca';
   }
 
 
@@ -171,7 +171,7 @@ function mount(focus) {
       });
       tracks.append(hit);
       edgeViews.push({from,to,main,distant,path,lights,hit});
-      const label=(topic?.relations || abolition.relations).get(from+'/'+to) || 'Seguir fio histórico';
+      const label=(topic?.relations || abolition.relations).get(from+'/'+to) || 'Seguir o fio da história';
       const tip=document.createElementNS(tracks.namespaceURI,'title');tip.textContent=label;hit.append(tip);
     }
     paths.set(from + '/' + to, {path, reverse:false});
@@ -216,7 +216,7 @@ function mount(focus) {
     if (record) caption.append(element('span',record.place));
     caption.append(element('small',node.date+' / '+node.kind));
     if (!node.main) caption.append(element('p',node.summary));
-    const evidence = element('button', 'Ver fontes e dados');
+    const evidence = element('button', 'Fontes e dados');
     evidence.className = 'source';
     evidence.hidden = true;
     evidence.addEventListener('click', event => {
@@ -352,7 +352,7 @@ function mount(focus) {
       marker.setAttribute('aria-current',selected?'step':'false');
       if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
     }
-    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('h1').textContent='Conferências'+' · '+step.title;}}
+    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('h1').textContent='História da ayahuasca'+' · '+step.title;}}
     const active = cards.get(id);
     active.tabIndex = -1;
     drawSideThreads();
