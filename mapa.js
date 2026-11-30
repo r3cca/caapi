@@ -331,7 +331,7 @@ function mount(focus) {
       const selected=marker.dataset.period===period || (marker.dataset.living==='true' && abolition.groups.some(g=>g.id===period && g.label==='Tradições vivas'));marker.setAttribute('aria-current',selected?'step':'false');if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
     }
     const selected = byId.get(id);
-    document.querySelector('#registro-data').textContent = selected.date+' / '+selected.sources[0].name;
+    document.querySelector('#registro-data').textContent = selected.date;
     document.querySelector('#registro-titulo').textContent = selected.title;
     document.querySelector('#registro-carta').href = selected.sources[0].url;
     routes.replaceChildren();
