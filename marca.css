@@ -78,3 +78,5 @@ button:focus-visible,a:focus-visible {outline-color:var(--argila)}
 
 /* CAAPI: documentary surfaces */
 #world .node{border-radius:12px} #viewport{background-color:var(--neblina);background-image:radial-gradient(#59745212 0.7px,transparent 0.7px);background-size:6px 6px} .path-card,.directory-card,.route-card{border-radius:12px} .site-header .site-nav a{border-radius:6px 6px 0 0} .eyebrow{letter-spacing:.04em} .directory-card{border-left:3px solid var(--line)}
+
+.botanical-opening{width:85%;height:75%;object-fit:contain;position:absolute;inset:5% 7% auto}.home .path-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.home .path-art:empty{display:none}.home-pathways{padding-block:32px}.result figure{max-width:100%;margin:0 0 8px!important}.result figure img{height:90px;object-fit:cover!important}.graph-node figure img{height:100px;object-fit:cover!important}@media(max-width:780px){.home .path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home .path-card{padding:12px}.home .path-card figure img{height:130px!important}}
