@@ -2,7 +2,7 @@
 (() => {
  const C=window.LastroCatalog,$=id=>document.getElementById(id);
  const byId=new Map(C.nodes.map(n=>[n.id,n])),metricById=new Map(C.metrics.map(m=>[m.id,m]));
- const themes={todos:'Tudo',cartas:'Conferências',saberes:'Saberes'};
+ const themes={todos:'Tudo',historia:'História',cartas:'Conferências',saberes:'Saberes'};
  let topic='todos',route=null,active='yubaka',metric=null;
  const fmt=v=>v.toLocaleString('pt-BR')+'%';
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
@@ -66,7 +66,8 @@
  $('search').addEventListener('input',renderResults);
  $('clear').addEventListener('click',()=>{$('search').value='';setTopic('todos');$('search').focus()});
  document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic)));
- document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>{route=b.dataset.route;$('search').value='';setTopic(route);select(C.routes[route][0],true)}));
+ document.querySelectorAll('[data-route]').forEach(b=>{const count=C.routes[b.dataset.route].length;b.querySelector('span').textContent=count+' '+(count===1?'conteúdo':'conteúdos')+' · Explorar →';b.disabled=!count;});
+ document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>{route=b.dataset.route;$('search').value='';setTopic(route);select(C.routes[route][0],true);$('route-status').scrollIntoView({block:'start',behavior:'smooth'})}));
  function fromHash(){const id=location.hash.slice(1);select(byId.has(id)?id:'yubaka',false,'none')}
  window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);fromHash();
 })();
