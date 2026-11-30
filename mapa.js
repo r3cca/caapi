@@ -65,7 +65,7 @@ function mount(focus) {
   const {nodes, edges, questions} = topic || abolition;
   if(!topic){const bar=document.querySelector('.periods');bar.replaceChildren();bar.classList.add('continuous-periods');bar.setAttribute('aria-label','Percursos de conhecimento');for(const g of abolition.groups){if(g.label==='Tradições vivas' && bar.querySelector('[data-living]'))continue;const b=element('button',g.label);b.type='button';b.dataset.period=g.id;if(g.label==='Tradições vivas'){b.dataset.living='true';b.setAttribute('aria-label','Tradições vivas — explorar povos e conhecimentos');}bar.append(b)}}
   if (topic) {
-    const title = 'História da ayahuasca' + ' · ' + topic.center.title;
+    const title = 'História da Ayahuasca' + ' · ' + topic.center.title;
     document.title = title + ' — CAAPI';
     const heading = document.querySelector('h1');
     heading.className = 'topic-title';
@@ -108,7 +108,7 @@ function mount(focus) {
 
   function destinationLabel(id) {
     const node = byId.get(id);
-    return node.mapDate + ' · ' + 'História da ayahuasca';
+    return node.mapDate + ' · ' + 'História da Ayahuasca';
   }
 
 
@@ -352,7 +352,7 @@ function mount(focus) {
       marker.setAttribute('aria-current',selected?'step':'false');
       if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
     }
-    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('h1').textContent='História da ayahuasca'+' · '+step.title;}}
+    if(topic){const step=topic.route.find(s=>s.id===byId.get(id).group);if(step){document.querySelector('h1').textContent='História da Ayahuasca'+' · '+step.title;}}
     const active = cards.get(id);
     active.tabIndex = -1;
     drawSideThreads();
