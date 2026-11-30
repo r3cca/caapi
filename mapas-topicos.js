@@ -39,7 +39,7 @@ export function topicMap(id, abolitionNodes) {
   }
   // Um nó de evidência mantém acessível o conteúdo específico deste marco.
   const evidence = {...center, mapId:null, id:id+'-evidencia', title:step.title, summary:step.body};
-  satellites.unshift({node:evidence, label:step.chart ? 'Examinar os indicadores' : 'Investigar o registro'});
+  satellites.unshift({node:evidence, label:step.chart ? 'Examinar os indicadores' : 'Conhecer o contexto histórico'});
   const nodes = [{...center, x:720, y:530}];
   const edges = [];
   const questions = {[id]:'Voltar à pergunta central'};
