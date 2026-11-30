@@ -7,7 +7,7 @@
 <title>CAAPI — Explore as conexões da história</title>
 <link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css">
 <script src="timeline-data.js" defer></script><script src="thread-model.js" defer></script><script src="catalog.js" defer></script><script src="future-data.js" defer></script>
-<script src="app.js" defer></script><script type="module" src="home.js"></script>
+<script type="module" src="home.js"></script>
 <link rel="stylesheet" href="header.css"><link rel="stylesheet" href="marca.css"><link rel="icon" href="assets/marca/sinal.svg" type="image/svg+xml">
 </head>
 <body class="home">
@@ -19,35 +19,23 @@
 <main id="inicio">
 <section class="home-intro wrap" aria-labelledby="home-title">
 <div><p class="eyebrow"><span class="dot"></span> ACERVO / AMAZÔNIA</p><h1 id="home-title">Histórias da<br class="desktop-break"> <em>Ayahuasca.</em></h1></div>
-<div class="home-intro-copy"><p>Conheça a história da Ayahuasca, dos saberes ancestrais dos povos indígenas à formação das religiões ayahuasqueiras e às transformações do presente.</p><a href="#mapa" class="home-text-link">Conheça essa história <span aria-hidden="true">↓</span></a></div>
+<div class="home-intro-copy"><p>Conheça a história da Ayahuasca, dos saberes ancestrais dos povos indígenas à formação das religiões ayahuasqueiras e às transformações do presente.</p><a href="#paths-title" class="home-text-link">Conheça essa história <span aria-hidden="true">↓</span></a></div>
 </section>
+<section class="home-pathways wrap" aria-labelledby="paths-title"><div class="home-section-heading"><div><p class="eyebrow">PERCURSOS GUIADOS</p><h2 id="paths-title">Diferentes caminhos da Ayahuasca</h2></div><p>Conheça os povos, as tradições e os acontecimentos que compõem a história da Ayahuasca.</p></div>
+<div class="path-grid"><a class="path-card" href="mapa.html?marco=huni-kuin"><div class="path-art" aria-hidden="true"></div><h3>Povos originários</h3><p>Conheça povos e suas tradições vivas.</p><span class="path-action">Explorar</span></a><a class="path-card" href="mapa.html?marco=ancestralidade"><div class="path-art" aria-hidden="true"></div><h3>Saberes ancestrais</h3><p>Explore a transmissão dos conhecimentos.</p><span class="path-action">Explorar</span></a><a class="path-card" href="mapa.html?marco=alto-santo"><div class="path-art" aria-hidden="true"></div><h3>Tradições religiosas</h3><p>Conheça a formação das religiões ayahuasqueiras.</p><span class="path-action">Explorar</span></a><a class="path-card" href="mapa.html?marco=quinta"><div class="path-art" aria-hidden="true"></div><h3>História contemporânea</h3><p>Acompanhe encontros e articulações indígenas.</p><span class="path-action">Explorar</span></a></div><div class="home-alternate"><a href="historia.html" class="home-text-link">Prefere uma leitura cronológica? Explore o fio da história ↗</a><a href="explorar.html" class="home-text-link">Buscar no acervo ↗</a></div></section>
 <section class="home-map wrap" id="mapa" aria-labelledby="map-title">
-  <div class="map-top"><div><p class="eyebrow"><span class="dot"></span> EXPLORE O ACERVO VIVO</p><h2 id="map-title">Uma história de muitos povos</h2></div><a class="button map-open" id="map-open-top" href="mapa.html#yubaka">Abrir mapa completo <span aria-hidden="true">↗</span></a></div>
+  <div class="map-top"><div><p class="eyebrow"><span class="dot"></span> EXPLORE O ACERVO VIVO</p><h2 id="map-title">Uma história de muitos povos</h2></div><a class="button map-open" id="map-open-top" href="mapa.html#ancestralidade">Abrir mapa completo <span aria-hidden="true">↗</span></a></div>
   <div class="map-shell">
-    <div class="map-embed-top"><span><span class="live-dot"></span> HISTÓRIA / <span id="map-group-label">2017</span></span><a class="home-text-link" href="#paths-title">Pular mapa ↓</a></div>
-    <iframe id="home-map-frame" class="home-map-frame" src="mapa.html?embed=1#yubaka" title="Mapa interativo da história da Ayahuasca" loading="eager"></iframe>
-    <div class="map-embed-note"><span>Selecione um registro, siga o fio ou explore suas conexões. Linhas indicam relações editoriais, não causalidade.</span><a href="mapa.html#yubaka" id="map-open-fallback" class="home-text-link">Abrir em tela inteira ↗</a></div>
-    <div class="map-bottom"><div class="home-counts" aria-label="Conteúdo disponível"><span><strong id="count-records">6</strong> registros</span><span><strong id="count-people">3</strong> cartas</span><span><strong id="count-groups">3</strong> núcleos</span></div><a href="futuro.html" id="map-action-link" class="home-text-link">Documentos ↗</a><a href="mapa.html#nomes" class="home-text-link">Explorar os nomes <span aria-hidden="true">↗</span></a></div>
+    <div class="map-embed-top"><span><span class="live-dot"></span> HISTÓRIA / <span id="map-group-label">Ancestralidade</span></span><a class="home-text-link" href="#sources">Sobre o acervo</a></div>
+    <iframe id="home-map-frame" class="home-map-frame" src="mapa.html?embed=1#ancestralidade" title="Mapa interativo da história da Ayahuasca" loading="eager"></iframe>
+    <div class="map-embed-note"><span>Selecione um registro, siga o fio ou explore suas conexões. Linhas indicam relações editoriais, não causalidade.</span><a href="mapa.html#ancestralidade" id="map-open-fallback" class="home-text-link">Abrir em tela inteira ↗</a></div>
+    <div class="map-bottom"><div class="home-counts" aria-label="Conteúdo disponível"><span><strong id="count-records">6</strong> registros</span><span><strong id="count-people">3</strong> temas</span><span><strong id="count-groups">3</strong> núcleos</span></div><a href="futuro.html" id="map-action-link" class="home-text-link">Documentos ↗</a><a href="mapa.html#nomes" class="home-text-link">Explorar os nomes <span aria-hidden="true">↗</span></a></div>
   </div>
   <p class="home-sr" id="home-map-status" role="status" aria-live="polite"></p>
 </section>
-<section class="home-pathways wrap" aria-labelledby="paths-title"><div class="home-section-heading"><div><p class="eyebrow">PERCURSOS GUIADOS</p><h2 id="paths-title">Diferentes caminhos da Ayahuasca</h2></div><p>Conheça os povos, as tradições e os acontecimentos que compõem a história da Ayahuasca.</p></div>
-<div class="path-grid"><a class="path-card" href="mapa.html?marco=yubaka"><span class="path-index">01 / 2017</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>Yubaká Hayrá</h3><p>Por que a primeira conferência levou a discussão de volta às comunidades?</p><span class="path-action">Seguir o fio ↗</span></a>
-<a class="path-card" href="mapa.html?marco=geracoes"><span class="path-index">02 / 2018</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>A transmissão dos saberes ancestrais</h3><p>Que lugar têm os mais velhos na transmissão dos saberes?</p><span class="path-action">Seguir o fio ↗</span></a>
-<a class="path-card" href="mapa.html?marco=nomes"><span class="path-index">03 / 2022</span><div class="path-art path-thread" aria-hidden="true"><i></i><i></i><i></i></div><h3>Os diferentes nomes da Ayahuasca</h3><p>Por que os participantes usam diferentes palavras para a bebida?</p><span class="path-action">Seguir o fio ↗</span></a>
-</div><div class="home-alternate"><a href="historia.html" class="home-text-link">Prefere uma leitura cronológica? Explore o fio da história ↗</a><a href="explorar.html" class="home-text-link">Buscar no acervo ↗</a></div></section>
-<section class="journey wrap home-legacy" id="journey" aria-labelledby="journey-title"><details id="legacy-journey"><summary><span><small>PERCURSO GUIADO · LEITURA</small><strong>Cartas das conferências indígenas.</strong></span><span class="legacy-expand" aria-hidden="true">+</span></summary><div class="legacy-content">
-<div class="section-head"><div><p class="eyebrow">PERCURSO / CONFERÊNCIAS</p><h2 id="journey-title">Cartas das conferências indígenas.</h2></div><p>Leia os três encontros em sequência e consulte os documentos originais.</p></div>
-<div class="journey-grid">
-<aside class="rail"><div class="rail-top"><span>SEU PERCURSO</span><span id="progress-label">01 / 03</span></div><div class="track"><div id="progress-bar"></div></div>
-<nav id="steps" aria-label="Capítulos do percurso"></nav></aside>
-<article class="chapter" id="chapter" aria-labelledby="chapter-title">
-<div id="chapter-content"></div>
-<div class="chapter-controls"><button id="prev" type="button">← Anterior</button><button id="next" class="button" type="button">Próximo capítulo →</button></div>
-</article></div>
-<noscript><p>Ative JavaScript para navegar no percurso. Consulte as fontes abaixo para acessar os dados.</p></noscript></div></details>
-</section>
-<section class="future wrap" id="future"><div><p class="eyebrow">DOCUMENTOS</p><h2>Cartas das conferências.</h2><a class="button home-future-cta" href="futuro.html">Consultar documentos ↗</a></div><div class="action-list"><a href="explorar.html#yubaka"><span><small>2017 / CONFERÊNCIA</small><strong>Yubaká Hayrá</strong></span><b aria-hidden="true">↗</b></a><a href="explorar.html#geracoes"><span><small>2018 / CONFERÊNCIA</small><strong>A transmissão dos saberes ancestrais</strong></span><b aria-hidden="true">↗</b></a><a href="explorar.html#nomes"><span><small>2022 / CONFERÊNCIA</small><strong>Os diferentes nomes da Ayahuasca</strong></span><b aria-hidden="true">↗</b></a></div></section><section class="sources wrap home-sources" id="sources"><p class="eyebrow">FONTES</p><h2>Sobre o CAAPI</h2><p>O acervo reúne documentos de autoria indígena, registros históricos e outras fontes de pesquisa. Cada registro apresenta suas referências para aprofundar a leitura.</p><a class="home-text-link" href="explorar.html">Consultar o acervo ↗</a></section>
+
+
+<section class="sources wrap home-sources" id="sources"><p class="eyebrow">FONTES</p><h2>Sobre o CAAPI</h2><p>O acervo reúne documentos de autoria indígena, registros históricos e outras fontes de pesquisa. Cada registro apresenta suas referências para aprofundar a leitura.</p><a class="home-text-link" href="explorar.html">Consultar o acervo ↗</a></section>
 </main>
 <footer class="wrap"><a class="brand" href="#inicio">CAAPI</a><p>Histórias da Ayahuasca.</p><a href="#sources">Fontes e transparência</a><span>CAAPI · HISTÓRIAS DA AYAHUASCA</span></footer>
 <footer class="caapi-credit" style="padding:18px 4vw;text-align:center;font-size:13px;background:#163e33;color:#f5eedf;line-height:1.8">© 2026 Rebecca Rolim · <a style="color:inherit" href="https://github.com/r3cca">GitHub</a> · <a style="color:inherit" href="mailto:rslr@cin.ufpe.br">rslr@cin.ufpe.br</a><br><small>Imagens e documentos de terceiros mantêm suas respectivas autorias e licenças.</small></footer></body></html>
