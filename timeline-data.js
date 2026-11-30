@@ -318,7 +318,7 @@
     "editorial": true
   }
 ]);
-  records.sort((a,b)=>{const rank=r=>r.id==='ancestralidade'?-1:!r.editorial?Number(r.year):Infinity;return rank(a)-rank(b)});
+  records.sort((a,b)=>{const rank=r=>r.id==='ancestralidade'?-1:Number.isInteger(Number(r.year))?Number(r.year):Infinity;return rank(a)-rank(b)});
   // Ilustrações editoriais originais, não fotografias documentais.
   const motifs = {
     forest:'<path d="M0 105 Q45 65 90 104 T180 100 T320 90 V160 H0Z" fill="#47765e"/><path d="M35 125V45 M95 125V30 M245 125V40" stroke="#d2b77e" stroke-width="5"/><path d="M10 65L35 15 60 65 M65 55L95 5 125 55 M210 65L245 10 280 65" fill="#83a47a"/>',
