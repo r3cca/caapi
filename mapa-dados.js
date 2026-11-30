@@ -25,7 +25,7 @@ export const spine=groups.slice(1).map((g,i)=>[groups[i].id,g.id,0,0,true]);
 export const edges=[...spine,...historicalEdges.filter(([a,b])=>!spine.some(([u,v])=>(a===u&&b===v)||(a===v&&b===u)))];
 export const relations=new Map(C.mapEdges.flatMap(([a,b,label])=>[[a+'/'+b,label],[b+'/'+a,label]]));
 for(const [a,b] of spine){
- if(!relations.has(a+'/'+b))relations.set(a+'/'+b,'Próximo núcleo temático (sequência editorial)');
- if(!relations.has(b+'/'+a))relations.set(b+'/'+a,'Núcleo temático anterior (sequência editorial)');
+ if(!relations.has(a+'/'+b))relations.set(a+'/'+b,'Explorar o próximo núcleo');
+ if(!relations.has(b+'/'+a))relations.set(b+'/'+a,'Retornar ao núcleo anterior');
 }
 export const questions=Object.fromEntries(nodes.map(n=>[n.id,n.title]));
