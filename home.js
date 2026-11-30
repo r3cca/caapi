@@ -20,3 +20,12 @@ if(frame){
 const legacy=document.getElementById('legacy-journey');
 function revealLegacy(){if(legacy&&location.hash==='#journey')legacy.open=true}
 revealLegacy();window.addEventListener('hashchange',revealLegacy);
+
+// Fotografias documentais nos percursos guiados.
+for(const card of document.querySelectorAll('.path-card')){
+ const id=new URL(card.href).searchParams.get('marco');
+ const photo=window.CaapiImageElement(id);if(!photo)continue;
+ photo.querySelector('figcaption')?.remove();photo.style.cssText='margin:0 0 12px;overflow:hidden';
+ photo.querySelector('img').style.cssText='display:block;width:100%;height:220px;object-fit:contain;background:#e5e2d8';
+ card.querySelector('.path-art')?.replaceWith(photo);
+}
