@@ -63,7 +63,7 @@ function mount(focus) {
     return {...seed,nodes,edges,relations,questions};
   })();
   const {nodes, edges, questions} = topic || abolition;
-  if(!topic){const bar=document.querySelector('.periods');bar.replaceChildren();bar.classList.add('continuous-periods');bar.setAttribute('aria-label','Núcleos temáticos');for(const g of abolition.groups){const b=element('button',g.label);b.type='button';b.dataset.period=g.id;bar.append(b)}}
+  if(!topic){const bar=document.querySelector('.periods');bar.replaceChildren();bar.classList.add('continuous-periods');bar.setAttribute('aria-label','Núcleos temáticos');for(const g of abolition.groups){if(g.label==='Tradições vivas' && bar.querySelector('[data-living]'))continue;const b=element('button',g.label);b.type='button';b.dataset.period=g.id;if(g.label==='Tradições vivas'){b.dataset.living='true';b.setAttribute('aria-label','Tradições vivas — explorar povos e conhecimentos');}bar.append(b)}}
   if (topic) {
     const title = 'Conferências' + ' · ' + topic.center.title;
     document.title = title + ' — CAAPI';
@@ -328,7 +328,7 @@ function mount(focus) {
     }
     const period = byId.get(id).group || id;
     for (const marker of document.querySelectorAll('[data-period]')) {
-      const selected=marker.dataset.period===period;marker.setAttribute('aria-current',selected?'step':'false');if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
+      const selected=marker.dataset.period===period || (marker.dataset.living==='true' && abolition.groups.some(g=>g.id===period && g.label==='Tradições vivas'));marker.setAttribute('aria-current',selected?'step':'false');if(selected){const bar=marker.parentElement;bar.scrollLeft=marker.offsetLeft-bar.offsetLeft-(bar.clientWidth-marker.offsetWidth)/2;}
     }
     const selected = byId.get(id);
     document.querySelector('#registro-data').textContent = selected.date+' / '+selected.sources[0].name;
@@ -481,7 +481,16 @@ function mount(focus) {
   }
 
   for (const marker of document.querySelectorAll('[data-period]')) {
-    marker.addEventListener('click', () => navigate(marker.dataset.period));
+    marker.addEventListener('click', () => {
+      if(marker.dataset.living!=='true'){navigate(marker.dataset.period);return;}
+      const living=abolition.groups.filter(g=>g.label==='Tradições vivas');
+      const existing=document.querySelector('#living-topics');
+      if(existing){existing.remove();marker.setAttribute('aria-expanded','false');return;}
+      const menu=element('div','');menu.id='living-topics';menu.setAttribute('aria-label','Núcleos de tradições vivas');
+      menu.style.cssText='display:flex;flex-wrap:wrap;gap:8px;padding:10px;position:relative;z-index:10';
+      for(const g of living){const b=element('button',byId.get(g.id).title);b.type='button';b.style.cssText='padding:8px 12px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;cursor:pointer';b.addEventListener('click',()=>{menu.remove();marker.setAttribute('aria-expanded','false');navigate(g.id)});menu.append(b);}
+      marker.setAttribute('aria-expanded','true');marker.closest('.periods').after(menu);
+    });
   }
   arrive(current, focus);
     return {
