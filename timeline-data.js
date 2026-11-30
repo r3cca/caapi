@@ -349,7 +349,14 @@
   Object.assign(documentaryImages,{"yubaka":["Na Arena dos índios Puyanawa.jpg","Aldeia Ipiranga Puyanawa, 2016 · Jósimo da Costa Constant · CC BY-SA 4.0; contexto territorial anterior à conferência","https://creativecommons.org/licenses/by-sa/4.0/"],"udv-contexto":["Divina udv.jpg","Altar com retrato de Mestre Gabriel, 2023 · Bageense · CC BY-SA 4.0; registro contemporâneo","https://creativecommons.org/licenses/by-sa/4.0/"]});
   Object.assign(documentaryImages,{"autonomia":["Ashaninka people - Ministério da Cultura - Acre, AC (74).jpg","Roda de conversa entre lideranças indígenas e representantes do governo do Acre, 2010 · Pedro França/MinC · contexto de participação política, não registro da IV conferência","https://creativecommons.org/licenses/by/2.0/"]});
   Object.assign(documentaryImages,{"alto-santo-contexto":["Estrela Santo Daime.jpg","Estrela dos fardados do Santo Daime, 2010 · Tonelada · CC BY-SA 3.0; contexto simbólico, não retrato de Mestre Irineu","https://creativecommons.org/licenses/by-sa/3.0/"],"cefluris":["Santo Cruzeiro.png","Santo Cruzeiro, símbolo da tradição daimista, 2010 · Tonelada · CC BY-SA 3.0; contexto religioso, não registro da fundação do CEFLURIS","https://creativecommons.org/licenses/by-sa/3.0/"]});
+  const founderPortraits = {
+    'alto-santo': ['assets/mestre-irineu.jpg','Mestre Irineu — retrato fornecido para o acervo CAAPI'],
+    'barquinha': ['assets/mestre-daniel.jpg','Mestre Daniel — retrato fornecido para o acervo CAAPI'],
+    'udv': ['assets/mestre-gabriel.jpg','Mestre Gabriel — retrato fornecido para o acervo CAAPI']
+  };
   window.CaapiDocumentaryImage = id => {
+    const portrait=founderPortraits[id];
+    if(portrait)return {src:portrait[0],credit:portrait[1]+'; autoria e licença originais não confirmadas',source:portrait[0],license:portrait[0]};
     const item=documentaryImages[id];if(!item)return null;
     const file=encodeURIComponent(item[0].replaceAll(' ','_'));
     return {src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+file+'?width=800',credit:item[1],license:item[2],source:'https://commons.wikimedia.org/wiki/File:'+file};
