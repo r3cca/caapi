@@ -482,13 +482,13 @@ function mount(focus) {
 
   for (const marker of document.querySelectorAll('[data-period]')) {
     marker.addEventListener('click', () => {
-      if(marker.dataset.living!=='true'){navigate(marker.dataset.period);return;}
+      if(marker.dataset.living!=='true'){document.querySelector('#living-topics')?.remove();document.querySelector('[data-living]')?.setAttribute('aria-expanded','false');navigate(marker.dataset.period);return;}
       const living=abolition.groups.filter(g=>g.label==='Tradições vivas');
       const existing=document.querySelector('#living-topics');
       if(existing){existing.remove();marker.setAttribute('aria-expanded','false');return;}
       const menu=element('div','');menu.id='living-topics';menu.setAttribute('aria-label','Núcleos de tradições vivas');
-      menu.style.cssText='display:flex;flex-wrap:wrap;gap:8px;padding:10px;position:relative;z-index:10';
-      for(const g of living){const b=element('button',byId.get(g.id).title);b.type='button';b.style.cssText='padding:8px 12px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;cursor:pointer';b.addEventListener('click',()=>{menu.remove();marker.setAttribute('aria-expanded','false');navigate(g.id)});menu.append(b);}
+      menu.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;padding:12px 16px;position:relative;z-index:10;background:#203b31;color:#f5f0df;border-top:1px solid #526b53;max-height:32vh;overflow-y:auto;box-sizing:border-box';
+      for(const g of living){const b=element('button',byId.get(g.id).title);b.type='button';b.style.cssText='padding:10px 12px;min-height:44px;border:1px solid #a9bd86;border-radius:8px;background:#304c3d;color:#f5f0df;cursor:pointer;text-align:left;font:inherit;font-size:14px;line-height:1.3;white-space:normal';b.addEventListener('click',()=>{menu.remove();marker.setAttribute('aria-expanded','false');navigate(g.id)});menu.append(b);}
       marker.setAttribute('aria-expanded','true');marker.closest('.periods').after(menu);
     });
   }
